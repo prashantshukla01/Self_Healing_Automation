@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 import time
-from logger_config import logger, log_healed_incident, log_hard_failure
+from ..utils.logging import logger, log_healed_incident, log_hard_failure
 
 class RecoveryStrategy(ABC):
     """Abstract base class for recovery strategies."""
@@ -19,8 +19,6 @@ class RetryStrategy(RecoveryStrategy):
         logger.info(f"Strategy: RETRY | Wait: {wait_seconds}s | Rationale: {rationale}")
         time.sleep(wait_seconds)
         log_healed_incident("TaxDataIngestor", "RETRY", f"Waited {wait_seconds}s")
-        # In a real system, we might trigger a specific retry callback here, 
-        # but for this logic flow, returning True signals readiness to retry.
         return True
 
 class FailoverStrategy(RecoveryStrategy):
@@ -35,8 +33,6 @@ class FailoverStrategy(RecoveryStrategy):
             return False
             
         logger.warning(f"Strategy: FAILOVER | Switch to: {backup_url} | Rationale: {rationale}")
-        # Here we would update the global config or worker state
-        # For simulation, we assume the worker will pick up the new URL if returned
         log_healed_incident("TaxDataIngestor", "FAILOVER", f"Switched to {backup_url}")
         return {"action": "update_url", "url": backup_url}
 

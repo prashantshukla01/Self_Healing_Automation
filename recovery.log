@@ -1,17 +1,13 @@
-2026-01-30 17:07:25 | INFO     | __main__:main:12 - Starting Self-Healing Pipeline Demo...
-2026-01-30 17:07:25 | INFO     | __main__:main:28 - --------------------------------------------------
-2026-01-30 17:07:25 | INFO     | pipeline_worker:execute_ingestion:20 - Attempting ingestion Request #1 to https://api.example.com/v1/tax-data
-2026-01-30 17:07:25 | WARNING  | pipeline_worker:execute_ingestion:25 - Simulating 429 Rate Limit Error...
-2026-01-30 17:07:25 | ERROR    | __main__:main:34 - Pipeline Failure Detected: 429 Client Error: Too Many Requests
-2026-01-30 17:07:25 | INFO     | __main__:main:37 - Engaging Watchdog Agent...
-2026-01-30 17:07:25 | INFO     | watchdog_agent:analyze_error:29 - Watchdog activated. Analyzing error: 429 Client Error: Too Many Requests
-2026-01-30 17:07:25 | DEBUG    | watchdog_agent:analyze_error:54 - LLM Call skipped in demo to save tokens/complexity. Using Mock Logic.
-2026-01-30 17:07:25 | INFO     | watchdog_agent:analyze_error:59 - Watchdog Plan: {'error_category': 'Rate Limit Exceeded', 'recovery_action': 'RETRY', 'wait_seconds': 2, 'rationale': 'We hit a 429 error. Standard protocol is to wait and retry. Exponential backoff suggests 2 seconds.'}
-2026-01-30 17:07:25 | INFO     | strategies:execute:19 - Strategy: RETRY | Wait: 2s | Rationale: We hit a 429 error. Standard protocol is to wait and retry. Exponential backoff suggests 2 seconds.
-2026-01-30 17:07:27 | SUCCESS  | logger_config:log_healed_incident:24 - HEALED | Component: TaxDataIngestor | Strategy: RETRY | Details: Waited 2s
-2026-01-30 17:07:27 | INFO     | __main__:main:56 - System Healed. Retrying operation...
-2026-01-30 17:07:27 | INFO     | __main__:main:28 - --------------------------------------------------
-2026-01-30 17:07:27 | INFO     | pipeline_worker:execute_ingestion:20 - Attempting ingestion Request #2 to https://api.example.com/v1/tax-data
-2026-01-30 17:07:27 | INFO     | pipeline_worker:execute_ingestion:41 - API Call Successful. Data Ingested.
-2026-01-30 17:07:27 | SUCCESS  | __main__:main:30 - Pipeline Completed Successfully: {'status': 'success', 'records_processed': 100}
-2026-01-30 17:07:27 | INFO     | __main__:main:61 - Demo Completed.
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.engine:run:14 - Starting Pipeline Engine | Max Retries: 3
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.worker:execute_ingestion:15 - Attempting ingestion Request #1 to https://api.example.com/v1/tax-data
+2026-01-30 18:37:29 | WARNING  | src.healing_pipeline.core.worker:execute_ingestion:18 - Simulating 429 Rate Limit Error...
+2026-01-30 18:37:29 | ERROR    | src.healing_pipeline.core.engine:run:24 - Pipeline Failure: 429 Client Error: Too Many Requests
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.engine:run:25 - Engaging Watchdog...
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.agent:analyze_error:21 - Watchdog activated. Analyzing error: 429 Client Error: Too Many Requests
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.agent:analyze_error:27 - Watchdog Plan: {'error_category': 'Rate Limit Exceeded', 'recovery_action': 'RETRY', 'wait_seconds': 2, 'rationale': 'We hit a 429 error. Standard protocol is to wait and retry.'}
+2026-01-30 18:37:29 | INFO     | src.healing_pipeline.core.strategies:execute:19 - Strategy: RETRY | Wait: 2s | Rationale: We hit a 429 error. Standard protocol is to wait and retry.
+2026-01-30 18:37:31 | SUCCESS  | src.healing_pipeline.utils.logging:log_healed_incident:25 - HEALED | Component: TaxDataIngestor | Strategy: RETRY | Details: Waited 2s
+2026-01-30 18:37:31 | INFO     | src.healing_pipeline.core.engine:run:38 - System Healed. Retrying (1/3)...
+2026-01-30 18:37:31 | INFO     | src.healing_pipeline.core.worker:execute_ingestion:15 - Attempting ingestion Request #2 to https://api.example.com/v1/tax-data
+2026-01-30 18:37:31 | INFO     | src.healing_pipeline.core.worker:execute_ingestion:31 - API Call Successful. Data Ingested.
+2026-01-30 18:37:31 | SUCCESS  | src.healing_pipeline.core.engine:run:20 - Pipeline Completed: {'status': 'success', 'records_processed': 100}
